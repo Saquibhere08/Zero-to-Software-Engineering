@@ -16,15 +16,12 @@ public class countOddNumbers {
 
     static int countOdd(int []arr){
         int count=0;
-        int n=0;
-        while(n<=arr.length-1){
-            if(arr[n]%2!=0){
-                count++;
-            }
-            n++;
+        
+        for (int i = 0; i < arr.length; i++) {
+            if(arr[i]%2==1){
+                count+=1;
         }
-
-
+        }
         return count;
     }
 
