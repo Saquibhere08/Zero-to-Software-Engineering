@@ -5,5 +5,6 @@ public class Main {
         Printer p=new Printer();
         p.print();
         p.print("Saquib");
+        p.print(20.0);
     }
 }
