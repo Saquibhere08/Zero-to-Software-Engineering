@@ -1,6 +1,6 @@
 package JavaProgramming.oop.inheritance;
 //Single Inheritance
-public class Cat extends Animal{
+public class Cat extends Animal{ //Hierarchical inheritance
     void meow(){
         System.out.println("Meowwww!");
     }
