@@ -33,6 +33,7 @@ class Scooter extends Vehicle{
 
 public class MainAPP {
     public static void main(String[] args) {
+        //we cannot create the object of abstract class
         Vehicle car=new Car();
         car.start();
         car.displayTyres();
