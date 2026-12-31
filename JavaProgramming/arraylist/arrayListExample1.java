@@ -2,7 +2,7 @@ package JavaProgramming.arraylist;
 
 import java.util.ArrayList;
 
-public class arrayListExample {
+public class arrayListExample1 {
     public static void main(String[] args) {
         ArrayList<Integer> list=new ArrayList<>();
         list.add(1);
