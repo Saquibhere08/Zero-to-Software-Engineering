@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8-week job roadmap</title>
+<meta name="claude:search" content="An 8-week study and job-search roadmap for a junior Java developer, Beginner to advanced, 4 January to 28 February 2027. Hover or tap a topic to see its subtopics and tick it off to track progress.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#17202a;--mute:#5d6875;--line:#d8dde4;--acc:#1763c6;--ok:#e3f4e6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--fg:#e8edf3;--mute:#9aa6b4;--line:#303946;--acc:#6aaeff;--ok:#1d3325;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}h1{margin:0 0 4px;font-size:24px}
+.m{color:var(--mute);font-size:13px}progress{width:100%;accent-color:var(--acc)}
+section{margin-top:22px}h2{font-size:17px;margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.t{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:8px}
+.t.done{background:var(--ok)}.t input{width:20px;height:20px;flex:none}
+.t button{all:unset;cursor:pointer;flex:1}.t button:focus-visible{outline:2px solid var(--acc)}
+.k{display:block;font-size:12px;color:var(--acc)}
+.p{display:none;position:absolute;z-index:5;left:0;right:0;top:100%;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:8px 8px 8px 26px;margin:0}
+.t.open .p{display:block}@media(hover:hover){.t:hover .p{display:block}}
+.bar{position:sticky;top:env(safe-area-inset-top,0);z-index:8;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.bar button{font:inherit;font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.t:hover{border-color:var(--acc)}.k::after{content:" ▾ subtopics";color:var(--mute)}
+section{scroll-margin-top:90px}.now h2{color:var(--acc)}.now h2::after{content:" · this week"}
+h2 small{font-weight:400;color:var(--mute);margin-left:8px}[hidden]{display:none!important}
+#next{background:var(--card);border-left:4px solid var(--acc);padding:10px;border-radius:6px}
+</style></head><body><main>
+<h1>8-week job roadmap</h1>
+<div class="m">4 January to 28 February 2027. Hover or tap a topic for its subtopics. Tick it when you can do it without notes.</div>
+<p><progress id="bar" value="0" max="1"></progress><span id="count"></span><br><span class="m" id="status">Loading saved ticks…</span></p>
+<div id="next"></div><nav class="bar" id="nav" aria-label="Filters"></nav><div id="w"></div></main>
+<script>
+const D=["4–10 Jan","11–17 Jan","18–24 Jan","25–31 Jan","1–7 Feb","8–14 Feb","15–21 Feb","22–28 Feb"];
+const R={
+"DSA (weekdays)":["Arrays|Traversal;Sorting 0s 1s 2s;Hashing;Prefix sum;Kadane","Binary search and strings|Lower and upper bound;Rotated array;Search on answer;Anagrams;Palindromes","Linked lists|Reverse;Middle node;Cycle detection;Merge two lists","Stacks, queues, recursion|Valid brackets;Next greater element;Subsets;Backtracking basics","Sliding window|Fixed window;Variable window;Longest substring problems","Binary trees|Traversals;Height and diameter;Level order;Lowest common ancestor","BST, heaps, graphs|BST operations;Priority queue;BFS;DFS","DP basics and revision|Memoisation;Climbing stairs;House robber;Redo error log"],
+"Java / Spring":["OOP|Classes;Inheritance;Polymorphism;Abstraction;Encapsulation;Interfaces","Collections and exceptions|ArrayList, LinkedList;HashSet, HashMap;equals and hashCode;try-catch;Custom exceptions","Files and multithreading|File read and write;Thread, Runnable;Synchronization;Deadlock","Finish GFG course (by 27 Jan)|Check items left;Finish pending modules;Revise weak ones","Java 8|Lambdas;Functional interfaces;Streams;Optional","Spring Boot core|IoC and DI;Beans;REST controllers;Validation","JPA and security|Entities and relations;Repositories;N+1 problem;JWT","Testing and deploy|JUnit;Mockito;Docker;Deploy Smart Job Portal"],
+"SQL and core CS":["SQL basics, OOP|SELECT, WHERE;ORDER BY;Four pillars","Joins, DBMS|INNER and LEFT JOIN;Keys;Normalization","Grouping, OS|GROUP BY, HAVING;Process vs thread;Scheduling","Subqueries, indexes|Second highest salary;Duplicates;Indexing","Window functions, CN|ROW_NUMBER, RANK;OSI;TCP vs UDP","Transactions, OS|ACID;Deadlock;Paging","Web and CN|HTTP status codes;DNS;What happens on a URL","Revision|Timed SQL queries;DBMS, OS, CN weak spots"],
+"Aptitude":["Percentages|Conversions;Increase and decrease;Successive change","Profit and loss|Cost and selling price;Discount;Marked price","Time and work|Efficiency;Pipes and cisterns;Wages","Ratios and speed|Ratio;Averages;Time, speed, distance","Permutations and combinations|Counting rule;Arrangements;Selections","Probability|Dice, cards, coins;Independent events","Reasoning|Series;Coding-decoding;Seating;Blood relations","Timed mocks|Mixed sets of 20;Review errors"],
+"Saturday project":["Clean data in Excel|Pick a dataset;Clean it;List 8–10 questions","SQL analysis|Load into MySQL;10 commented queries","Power BI model|Install;Import;Relationships","Dashboard v1|4–5 charts;2 filters;Screenshots","pandas basics|Load;Clean;Summarise","Charts and insights|3 findings;Recommendations","Publish on GitHub|README;Screenshots;How to run","Polish|Add to resume and LinkedIn;2-minute explanation"],
+"Sunday interview":["Core Java and OOP|Abstract class vs interface;Overload vs override;final, finally, finalize;String types;JVM, JRE, JDK","Collections and exceptions|HashMap internals;ConcurrentHashMap;Checked vs unchecked;Comparable vs Comparator","Threads and Java 8|Race condition;Deadlock;Lambdas;map, filter, reduce","SQL round|Write queries aloud;WHERE vs HAVING;ACID","Spring and REST|Annotations;PUT vs PATCH;Status codes;N+1","DBMS, OS, CN|Normalization;Process vs thread;TCP vs UDP","Project and HR|2-minute walkthrough;Hardest bug;Why leave support;Strengths","Full mock|1 DSA problem;5 Java;3 SQL;3 HR"],
+"Job search":Array(8).fill("Weekly minimum|10 applications;5 recruiter messages;5 DSA sessions;5 aptitude sessions;Follow up after 5–7 days")};
+const done={},boxes={};
+const O={0:[0,4,1,3,2,5,6,7],3:[0,3,1,2,6,4,5,7]};let save;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function paint(){let n=0,a=0;for(const k in boxes){a++;const b=boxes[k];b.checked=!!done[k];b.parentNode.classList.toggle("done",b.checked);b.title=done[k]?"Done on "+done[k]:"";if(done[k])n++}
+view();
+bar.max=a;bar.value=n;count.textContent=" "+n+" of "+a+" done"}
+D.forEach((d,i)=>{const s=el("section"),g=el("div","g");s.append(el("h2","",(i<2?"Beginner":i<5?"Intermediate":"Advanced")+" · Week "+(i+1)+": "+d),g);
+for(const track in R){const t=Object.keys(R).indexOf(track),j=O[t]?O[t][i]:i,[name,subs]=R[track][j].split("|"),k="w"+j+"_"+t;
+const c=el("div","t"),box=el("input"),b=el("button"),ul=el("ul","p");box.type="checkbox";box.disabled=true;box.setAttribute("aria-label","Done: "+name);
+b.append(el("span","k",track),el("span","",name));subs.split(";").forEach(x=>ul.append(el("li","",x)));
+b.onclick=()=>c.classList.toggle("open");
+box.onchange=()=>{if(box.checked)done[k]=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"});else delete done[k];paint();save()};
+boxes[k]=box;c.append(box,b,ul);g.append(c)}w.append(s)});
+let pick="All",hide=false,jump;
+const secs=[...w.children];
+const now=Math.floor((Date.now()-new Date(2027,0,4))/6048e5);if(secs[now])secs[now].classList.add("now");
+function view(){secs.forEach(s=>{let all=0,n=0,shown=0;s.querySelectorAll(".t").forEach(c=>{const ticked=c.querySelector("input").checked;all++;if(ticked)n++;
+c.hidden=(pick!=="All"&&c.querySelector(".k").textContent!==pick)||(hide&&ticked);if(!c.hidden)shown++});
+s.querySelector("small").textContent=n+"/"+all+(n===all?" ✓":"");s.hidden=!shown});
+const open=Object.values(boxes).find(b=>!b.checked&&(pick==="All"||b.parentNode.querySelector(".k").textContent===pick));
+next.textContent=open?"Next up: "+open.getAttribute("aria-label").slice(6)+" ("+open.closest("section").querySelector("h2").firstChild.textContent+")":"Everything here is ticked."}
+secs.forEach(s=>s.querySelector("h2").append(el("small")));
+const chips=["All",...Object.keys(R)].map(t=>{const b=el("button","",t);b.onclick=()=>{pick=t;chips.forEach(c=>c.setAttribute("aria-pressed",c===b));view()};b.setAttribute("aria-pressed",t==="All");nav.append(b);return b});
+const h=el("button","","Hide finished");h.setAttribute("aria-pressed",false);h.onclick=()=>{hide=!hide;h.setAttribute("aria-pressed",hide);view()};nav.append(h);
+if(secs[now]){const j=el("button","","Go to this week");j.onclick=()=>secs[now].scrollIntoView({behavior:"smooth"});nav.append(j)}
+addEventListener("click",e=>{document.querySelectorAll(".t.open").forEach(c=>{if(!c.contains(e.target))c.classList.remove("open")})});
+paint();
+const ready=m=>{status.textContent=m;for(const k in boxes)boxes[k].disabled=false;paint()};
+function local(){try{Object.assign(done,JSON.parse(localStorage.getItem("ticks"))||{})}catch(e){}
+save=()=>{try{localStorage.setItem("ticks",JSON.stringify(done))}catch(e){status.textContent="Could not save your ticks."}};ready("Ticks are saved in this browser only.")}
+(async()=>{try{const db=await window.claude?.use("db"),user=await window.claude?.use("user");if(!db||!user)return local();
+const ref=db.doc("data/users/"+await user.id()+"/progress");let chain=Promise.resolve(),loaded=false;
+save=()=>{const copy={...done};chain=chain.then(()=>ref.set({done:copy})).then(()=>status.textContent="Saved to your account.").catch(()=>status.textContent="Save failed. Try the tick again.")};
+ref.onSnapshot(s=>{if(!s.exists&&s.metadata?.fromCache)return;for(const k in done)delete done[k];Object.assign(done,s.exists?s.data().done:{});
+if(!loaded){loaded=true;ready("Ticks are saved to your account.")}else paint()},()=>status.textContent="Could not load saved ticks. Reload to try again.")}catch(e){local()}})();
+</script></body></html>
